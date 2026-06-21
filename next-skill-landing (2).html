@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Skill — Навыки будущего начинаются здесь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1726;
+    --navy-2: #112238;
+    --sky: #AFD2FA;
+    --sky-dim: #7FA9DC;
+    --bronze: #B9915E;
+    --bronze-light: #D8B98C;
+    --cream: #F4EFE6;
+    --white: #FBFBF9;
+    --line: rgba(175,210,250,0.16);
+    --radius: 18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.eyebrow,.logo,.btn,nav a{font-family:'Unbounded',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{
+    width:100%;
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--bronze); color:var(--navy);}
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,23,38,0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+    transition:padding .3s ease;
+  }
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1240px; margin:0 auto;
+  }
+  .logo{
+    font-weight:700; font-size:19px; letter-spacing:.02em; color:var(--white);
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo span{color:var(--bronze);}
+  .logo .mark{
+    width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sky),var(--bronze));
+    box-shadow:0 0 14px rgba(175,210,250,.7);
+  }
+  nav.links{display:flex; gap:34px;}
+  nav.links a{
+    font-size:13px; font-weight:500; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--cream); opacity:.72; transition:opacity .25s, color .25s;
+    position:relative;
+  }
+  nav.links a:hover{opacity:1; color:var(--sky);}
+  .nav-cta{
+    font-size:13px; font-weight:600; padding:11px 22px; border-radius:999px;
+    background:var(--sky); color:var(--navy); letter-spacing:.02em;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(175,210,250,.35);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:120;}
+  .burger span{width:24px;height:2px;background:var(--cream);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center;
+    padding-top:120px; padding-bottom:80px; overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 18%, rgba(175,210,250,0.22), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 12% 85%, rgba(185,145,94,0.18), transparent 60%),
+      linear-gradient(180deg, #0B1726 0%, #0E1D30 60%, #0B1726 100%);
+  }
+  .grid-overlay{
+    position:absolute; inset:0; z-index:0; opacity:.35;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, black, transparent 75%);
+  }
+  .hero-inner{
+    position:relative; z-index:2; display:grid; grid-template-columns:1.15fr .85fr; gap:50px; align-items:center;
+    width:100%; max-width:1240px; margin:0 auto; padding:0 32px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px; font-size:12px; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--bronze-light);
+    border:1px solid rgba(185,145,94,.4); padding:8px 16px; border-radius:999px;
+    margin-bottom:28px; background:rgba(185,145,94,.07);
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--bronze); box-shadow:0 0 10px var(--bronze);}
+  h1.hero-title{
+    font-size:clamp(40px, 5.4vw, 72px);
+    font-weight:700; line-height:1.04; letter-spacing:-0.01em; color:var(--white);
+    margin-bottom:26px;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    background:linear-gradient(100deg, var(--sky) 10%, var(--bronze-light) 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    font-size:18px; color:rgba(244,239,230,.78); max-width:520px; margin-bottom:40px; font-weight:400;
+  }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;}
+  .btn{
+    font-size:14.5px; font-weight:600; letter-spacing:.01em; padding:16px 30px; border-radius:999px;
+    cursor:pointer; border:none; transition:transform .25s cubic-bezier(.2,.8,.3,1), box-shadow .25s, background .25s;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-primary{background:var(--sky); color:var(--navy);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(175,210,250,.32);}
+  .btn-ghost{background:transparent; color:var(--cream); border:1px solid rgba(244,239,230,.32);}
+  .btn-ghost:hover{border-color:var(--bronze); color:var(--bronze-light); transform:translateY(-3px);}
+  .hero-stats{display:flex; gap:38px; flex-wrap:wrap;}
+  .hero-stats div{border-left:2px solid var(--bronze); padding-left:14px;}
+  .hero-stats b{display:block; font-family:'Unbounded',sans-serif; font-size:24px; color:var(--white);}
+  .hero-stats span{font-size:12.5px; color:rgba(244,239,230,.6);}
+
+  /* hero visual - signature element: orbiting skill nodes */
+  .hero-visual{position:relative; height:480px;}
+  .orbit-card{
+    position:absolute; background:rgba(17,34,56,.75); border:1px solid var(--line);
+    border-radius:16px; padding:16px 18px; backdrop-filter:blur(10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.35); display:flex; align-items:center; gap:12px;
+    animation:float 6s ease-in-out infinite;
+  }
+  .orbit-card .ic{width:38px;height:38px;border-radius:10px; display:flex;align-items:center;justify-content:center; font-size:18px; flex-shrink:0;}
+  .orbit-card b{display:block; font-size:13.5px; color:var(--white); font-family:'Inter';}
+  .orbit-card span{font-size:11.5px; color:rgba(244,239,230,.55);}
+  .oc1{top:4%; left:6%; animation-delay:0s;}
+  .oc2{top:38%; right:0%; animation-delay:1.2s;}
+  .oc3{bottom:14%; left:0%; animation-delay:2.1s;}
+  .oc4{bottom:46%; left:32%; animation-delay:3s;}
+  @keyframes float{0%,100%{transform:translateY(0px);}50%{transform:translateY(-14px);}}
+  .core-ring{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:230px; height:230px; border-radius:50%;
+    border:1px dashed rgba(175,210,250,.35);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .core-ring::before{
+    content:''; position:absolute; inset:30px; border-radius:50%;
+    border:1px dashed rgba(185,145,94,.35);
+  }
+  .core-ring .core{
+    width:108px;height:108px;border-radius:50%;
+    background:linear-gradient(135deg, var(--sky), var(--bronze-light));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded'; font-weight:700; color:var(--navy); font-size:15px; text-align:center;
+    box-shadow:0 0 60px rgba(175,210,250,.45);
+  }
+
+  /* ---------- section generic ---------- */
+  section{padding:120px 0;}
+  .sec-head{max-width:680px; margin-bottom:64px;}
+  .sec-eyebrow{
+    font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--bronze-light); margin-bottom:16px; display:block;
+  }
+  h2.sec-title{
+    font-size:clamp(28px,3.6vw,44px); font-weight:600; color:var(--white); line-height:1.12; letter-spacing:-.01em;
+  }
+  .sec-desc{margin-top:18px; color:rgba(244,239,230,.7); font-size:16.5px; max-width:560px;}
+
+  /* ---------- about ---------- */
+  .about{background:var(--navy-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:start;}
+  .about-text p{color:rgba(244,239,230,.78); font-size:16.5px; margin-bottom:18px;}
+  .feat-list{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .feat{
+    background:rgba(175,210,250,.04); border:1px solid var(--line); border-radius:16px; padding:26px 22px;
+    transition:transform .3s, border-color .3s, background .3s;
+  }
+  .feat:hover{transform:translateY(-6px); border-color:rgba(185,145,94,.5); background:rgba(185,145,94,.06);}
+  .feat .num{font-family:'Unbounded'; font-size:13px; color:var(--bronze-light); margin-bottom:14px; display:block;}
+  .feat h3{font-size:17px; color:var(--white); margin-bottom:8px; font-weight:600; font-family:'Inter';}
+  .feat p{font-size:14px; color:rgba(244,239,230,.62);}
+
+  /* ---------- courses ---------- */
+  .course-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .course-card{
+    background:linear-gradient(180deg, var(--navy-2), var(--navy));
+    border:1px solid var(--line); border-radius:var(--radius); padding:30px 26px 26px;
+    position:relative; overflow:hidden; transition:transform .35s cubic-bezier(.2,.8,.3,1), border-color .35s;
+  }
+  .course-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--sky), var(--bronze));
+    transform:scaleX(0); transform-origin:left; transition:transform .4s ease;
+  }
+  .course-card:hover{transform:translateY(-8px); border-color:rgba(175,210,250,.4);}
+  .course-card:hover::before{transform:scaleX(1);}
+  .course-ic{
+    width:50px;height:50px;border-radius:13px; display:flex; align-items:center; justify-content:center;
+    font-size:22px; margin-bottom:22px;
+    background:rgba(175,210,250,.1); border:1px solid rgba(175,210,250,.25);
+  }
+  .course-card h3{font-size:20px; color:var(--white); margin-bottom:10px; font-weight:600; font-family:'Inter';}
+  .course-card p.desc{font-size:14.5px; color:rgba(244,239,230,.65); margin-bottom:18px; min-height:62px;}
+  .course-card .goal{
+    font-size:13px; color:var(--sky); margin-bottom:20px; padding-left:14px; border-left:2px solid var(--bronze);
+    line-height:1.5;
+  }
+  .meta-row{display:flex; gap:18px; margin-bottom:24px; flex-wrap:wrap;}
+  .meta-row div{font-size:12px; color:rgba(244,239,230,.55);}
+  .meta-row b{display:block; color:var(--cream); font-size:13.5px; font-weight:600; margin-top:2px;}
+  .course-card .btn-enroll{
+    display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
+    color:var(--navy); background:var(--cream); padding:12px 20px; border-radius:999px; width:100%;
+    justify-content:center; transition:background .25s, transform .25s;
+  }
+  .course-card .btn-enroll:hover{background:var(--sky); transform:translateY(-2px);}
+  .course-price{
+    display:flex; align-items:baseline; gap:8px; margin-bottom:18px;
+  }
+  .course-price .amount{
+    font-family:'Unbounded'; font-size:22px; font-weight:700; color:var(--sky);
+  }
+  .course-price .currency{font-size:13px; color:rgba(244,239,230,.55);}
+  .course-details{
+    margin-bottom:18px; border-top:1px solid var(--line); padding-top:14px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .course-details li{
+    list-style:none; font-size:13px; color:rgba(244,239,230,.7);
+    padding-left:16px; position:relative; line-height:1.5;
+  }
+  .course-details li::before{
+    content:'✓'; position:absolute; left:0; color:var(--bronze-light); font-weight:700; font-size:11px;
+  }
+
+  /* ---------- advantages ---------- */
+  .adv{background:var(--navy-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .adv-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .adv-item{background:var(--navy-2); padding:38px 24px; text-align:left; transition:background .3s;}
+  .adv-item:hover{background:rgba(175,210,250,.05);}
+  .adv-item .ic{font-size:26px; margin-bottom:18px; display:block;}
+  .adv-item h3{font-size:15.5px; color:var(--white); margin-bottom:8px; font-weight:600;}
+  .adv-item p{font-size:13px; color:rgba(244,239,230,.6); line-height:1.5;}
+
+  /* ---------- reviews ---------- */
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .review-card{
+    background:var(--navy-2); border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+  }
+  .stars{color:var(--bronze-light); font-size:15px; margin-bottom:16px; letter-spacing:2px;}
+  .review-card p{font-size:14.5px; color:rgba(244,239,230,.78); margin-bottom:24px; line-height:1.65;}
+  .reviewer{display:flex; align-items:center; gap:12px;}
+  .avatar{
+    width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded'; font-weight:700; font-size:15px; color:var(--navy); flex-shrink:0;
+  }
+  .reviewer b{display:block; font-size:14px; color:var(--white); font-family:'Inter';}
+  .reviewer span{font-size:12px; color:rgba(244,239,230,.55);}
+
+  /* ---------- contacts ---------- */
+  .contacts{background:var(--navy-2); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:60px;}
+  .c-list{display:flex; flex-direction:column; gap:22px; margin-top:30px;}
+  .c-item{display:flex; align-items:center; gap:16px;}
+  .c-item .ic{
+    width:44px;height:44px;border-radius:12px; background:rgba(175,210,250,.1); border:1px solid rgba(175,210,250,.25);
+    display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;
+  }
+  .c-item b{display:block; font-size:12px; color:rgba(244,239,230,.55); text-transform:uppercase; letter-spacing:.08em; margin-bottom:3px; font-family:'Inter'; font-weight:500;}
+  .c-item a, .c-item span.val{font-size:15.5px; color:var(--white); font-weight:500;}
+  .c-item a:hover{color:var(--sky);}
+
+  form.feedback{display:flex; flex-direction:column; gap:16px;}
+  form.feedback input, form.feedback textarea{
+    background:rgba(175,210,250,.05); border:1px solid var(--line); border-radius:12px;
+    padding:15px 18px; color:var(--white); font-family:'Inter'; font-size:14.5px; outline:none;
+    transition:border-color .25s, background .25s;
+  }
+  form.feedback input::placeholder, form.feedback textarea::placeholder{color:rgba(244,239,230,.4);}
+  form.feedback input:focus, form.feedback textarea:focus{border-color:var(--sky); background:rgba(175,210,250,.08);}
+  form.feedback textarea{min-height:110px; resize:vertical;}
+  form.feedback .btn-primary{align-self:flex-start; margin-top:6px;}
+
+  /* ---------- footer ---------- */
+  footer{padding:60px 0 30px; border-top:1px solid var(--line);}
+  .foot-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:40px; border-bottom:1px solid var(--line); margin-bottom:28px;}
+  .foot-nav{display:flex; gap:46px; flex-wrap:wrap;}
+  .foot-col h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--bronze-light); margin-bottom:16px; font-family:'Inter'; font-weight:600;}
+  .foot-col a{display:block; font-size:14px; color:rgba(244,239,230,.68); margin-bottom:10px; transition:color .2s;}
+  .foot-col a:hover{color:var(--sky);}
+  .social-row{display:flex; gap:12px;}
+  .social-row a{
+    width:38px;height:38px;border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    font-size:14px; transition:border-color .25s, background .25s;
+  }
+  .social-row a:hover{border-color:var(--sky); background:rgba(175,210,250,.08);}
+  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:13px; color:rgba(244,239,230,.45);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{height:340px; margin-top:20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:1fr 1fr;}
+    .adv-grid{grid-template-columns:repeat(2,1fr);}
+    .review-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width: 720px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .nav-cta{display:none;}
+    .course-grid{grid-template-columns:1fr;}
+    .adv-grid{grid-template-columns:1fr;}
+    .feat-list{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+    .hero{padding-top:100px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span class="mark"></span>Next<span>Skill</span></div>
+    <nav class="links">
+      <a href="#about">О нас</a>
+      <a href="#courses">Курсы</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#contacts" class="nav-cta">Консультация</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-left reveal in">
+      <div class="eyebrow"><span class="dot"></span>Образование нового поколения</div>
+      <h1 class="hero-title">Освой <em>навыки будущего</em> вместе с Next Skill</h1>
+      <p class="hero-sub">Практическое обучение современным профессиям — от веб-разработки до робототехники. Учим тому, что действительно пригодится в карьере, а не теории ради теории.</p>
+      <div class="cta-row">
+        <a href="#courses" class="btn btn-primary">Выбрать курс →</a>
+        <a href="#contacts" class="btn btn-ghost">Получить консультацию</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>8</b><span>направлений обучения</span></div>
+        <div><b>24/7</b><span>доступ к материалам</span></div>
+        <div><b>100%</b><span>практики на курсах</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal in">
+      <div class="core-ring"><div class="core">NEXT<br>SKILL</div></div>
+      <div class="orbit-card oc1"><div class="ic" style="background:rgba(175,210,250,.18);">💻</div><div><b>Веб-разработка</b><span>Сайты и приложения</span></div></div>
+      <div class="orbit-card oc2"><div class="ic" style="background:rgba(185,145,94,.22);">🇬🇧</div><div><b>Английский</b><span>Свободное общение</span></div></div>
+      <div class="orbit-card oc3"><div class="ic" style="background:rgba(175,210,250,.18);">⚡</div><div><b>Vibe Coding</b><span>AI-разработка</span></div></div>
+      <div class="orbit-card oc4"><div class="ic" style="background:rgba(185,145,94,.22);">📈</div><div><b>Маркетинг</b><span>Бизнес и продвижение</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="sec-eyebrow">О платформе</span>
+        <h2 class="sec-title">Учим тому, что пригодится завтра</h2>
+        <p>Next Skill — образовательная платформа для тех, кто хочет освоить востребованные цифровые профессии без лишней теории. Мы строим программы вокруг реальных задач и проектов, а не учебников.</p>
+        <p>Каждый курс ведут практикующие специалисты, которые помогают не просто понять материал, а довести знания до результата — рабочего проекта в портфолио.</p>
+      </div>
+      <div class="feat-list reveal">
+        <div class="feat"><span class="num">01</span><h3>Практические проекты</h3><p>Каждая тема закрепляется реальной задачей, а не тестом</p></div>
+        <div class="feat"><span class="num">02</span><h3>Современные программы</h3><p>Обновляем курсы вслед за индустрией и технологиями</p></div>
+        <div class="feat"><span class="num">03</span><h3>Поддержка преподавателей</h3><p>Менторы на связи на каждом этапе обучения</p></div>
+        <div class="feat"><span class="num">04</span><h3>Гибкий формат</h3><p>Учитесь в своём темпе, материалы доступны постоянно</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Направления</span>
+      <h2 class="sec-title">Курсы Next Skill</h2>
+      <p class="sec-desc">Восемь направлений, которые открывают дорогу в digital-профессии и современные навыки — выбирайте по интересу и стартуйте с практики.</p>
+    </div>
+    <div class="course-grid">
+
+      <div class="course-card reveal">
+        <div class="course-ic">💻</div>
+        <h3>Веб-разработка</h3>
+        <p class="desc">Создание сайтов и веб-приложений с нуля — от вёрстки до интерактивной логики.</p>
+        <div class="goal">Цель: научить создавать современные сайты и веб-приложения.</div>
+        <div class="course-price"><span class="amount">25 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>HTML, CSS и основы вёрстки адаптивных страниц</li>
+          <li>JavaScript — интерактивность и логика на сайте</li>
+          <li>Работа с фреймворками и готовыми библиотеками</li>
+          <li>Подключение форм, анимаций и карт</li>
+          <li>Публикация сайта в интернет и базы SEO</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>4 месяца</b></div>
+          <div>Возраст<b>14–25 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-ic">⌨️</div>
+        <h3>Программирование</h3>
+        <p class="desc">Базовый и профессиональный курс разработки — алгоритмы, логика, реальные проекты.</p>
+        <div class="goal">Цель: освоить основы и профессиональную разработку программ.</div>
+        <div class="course-price"><span class="amount">39 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Основы алгоритмов, переменных и структур данных</li>
+          <li>Python — один из самых востребованных языков мира</li>
+          <li>Работа с функциями, циклами и условиями</li>
+          <li>Создание консольных и графических приложений</li>
+          <li>Финальный проект — полноценная программа в портфолио</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>5 месяцев</b></div>
+          <div>Возраст<b>12–25 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-ic">🧊</div>
+        <h3>3D-моделирование</h3>
+        <p class="desc">Создание трёхмерных объектов и сцен в современных инструментах моделирования.</p>
+        <div class="goal">Цель: создавать трёхмерные модели для игр, анимации и дизайна.</div>
+        <div class="course-price"><span class="amount">30 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Основы работы в Blender — интерфейс и инструменты</li>
+          <li>Моделирование объектов, персонажей и окружения</li>
+          <li>Текстурирование, материалы и освещение сцены</li>
+          <li>Базовая анимация объектов и камеры</li>
+          <li>Экспорт моделей для игровых движков и печати</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>3 месяца</b></div>
+          <div>Возраст<b>14–25 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-ic">🎮</div>
+        <h3>Разработка игр</h3>
+        <p class="desc">Полный цикл создания игры: механика, графика, сборка и публикация проекта.</p>
+        <div class="goal">Цель: научить создавать собственные игры от идеи до публикации.</div>
+        <div class="course-price"><span class="amount">40 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Работа в Unity или Godot — профессиональные движки</li>
+          <li>Игровая механика, физика и управление персонажем</li>
+          <li>Дизайн уровней, интерфейс и звук</li>
+          <li>Программирование игровой логики на C# или GDScript</li>
+          <li>Сборка и публикация игры на ПК или мобильных</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>5 месяцев</b></div>
+          <div>Возраст<b>12–25 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-ic">🤖</div>
+        <h3>Робототехника</h3>
+        <p class="desc">Электроника, программирование контроллеров и сборка действующих роботов.</p>
+        <div class="goal">Цель: изучить электронику, программирование и управление роботами.</div>
+        <div class="course-price"><span class="amount">40 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Основы электроники: схемы, датчики, моторы</li>
+          <li>Сборка роботов на Arduino и Raspberry Pi</li>
+          <li>Программирование контроллеров на C++ и Python</li>
+          <li>Работа с ультразвуком, светом и ИК-сенсорами</li>
+          <li>Финальный проект — действующий автономный робот</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>4 месяца</b></div>
+          <div>Возраст<b>10–17 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-ic">📈</div>
+        <h3>Бизнес и маркетинг</h3>
+        <p class="desc">Основы предпринимательства, продаж и продвижения в цифровой среде.</p>
+        <div class="goal">Цель: освоить основы предпринимательства, продаж и продвижения.</div>
+        <div class="course-price"><span class="amount">25 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Основы предпринимательства и бизнес-мышления</li>
+          <li>Маркетинг в соцсетях: Instagram, TikTok, Telegram</li>
+          <li>Создание личного бренда и продающего контента</li>
+          <li>Основы таргетированной рекламы и аналитики</li>
+          <li>Запуск своего первого мини-проекта или магазина</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>3 месяца</b></div>
+          <div>Возраст<b>15–25 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+
+      <div class="course-card reveal">
+        <div class="course-ic">🇬🇧</div>
+        <h3>Английский язык</h3>
+        <p class="desc">Практический курс разговорного и письменного английского для уверенного общения в учёбе, работе и путешествиях.</p>
+        <div class="goal">Цель: говорить, читать и писать на английском свободно и без страха.</div>
+        <div class="course-price"><span class="amount">30 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Грамматика и словарный запас с нуля или продолжение</li>
+          <li>Разговорные клубы — живая практика на каждом занятии</li>
+          <li>Чтение, аудирование и письменные задания</li>
+          <li>Подготовка к международным экзаменам (IELTS, TOEFL)</li>
+          <li>Маленькие группы — максимум внимания каждому</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>2 месяца</b></div>
+          <div>Возраст<b>11–18 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-ic">⚡</div>
+        <h3>Vibe Coding</h3>
+        <p class="desc">Создание приложений и сайтов с помощью ИИ-инструментов — быстро, творчески и без сложного кода. Новый подход к разработке.</p>
+        <div class="goal">Цель: научить создавать рабочие продукты с помощью AI-инструментов и промптинга.</div>
+        <div class="course-price"><span class="amount">35 000</span><span class="currency">₸ / месяц</span></div>
+        <ul class="course-details">
+          <li>Работа с AI-инструментами: ChatGPT, Claude, Cursor, Bolt</li>
+          <li>Создание сайтов, ботов и мини-приложений без глубокого кода</li>
+          <li>Основы промптинга — как правильно ставить задачи ИИ</li>
+          <li>Публикация и деплой готовых проектов в интернет</li>
+          <li>Портфолио из 3–5 рабочих проектов по итогам курса</li>
+        </ul>
+        <div class="meta-row">
+          <div>Длительность<b>3 месяца</b></div>
+          <div>Возраст<b>11–18 лет</b></div>
+        </div>
+        <a href="#contacts" class="btn-enroll">Записаться</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="adv" id="advantages">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Почему Next Skill</span>
+      <h2 class="sec-title">Преимущества обучения</h2>
+    </div>
+    <div class="adv-grid reveal">
+      <div class="adv-item"><span class="ic">🛠️</span><h3>Практические задания</h3><p>Каждая тема закрепляется заданием, а не тестом</p></div>
+      <div class="adv-item"><span class="ic">🚀</span><h3>Реальные проекты</h3><p>Работы попадают в портфолио ученика</p></div>
+      <div class="adv-item"><span class="ic">🎓</span><h3>Сертификат</h3><p>Подтверждение навыков по окончании курса</p></div>
+      <div class="adv-item"><span class="ic">🌐</span><h3>Доступ 24/7</h3><p>Материалы доступны в любое удобное время</p></div>
+      <div class="adv-item"><span class="ic">⚡</span><h3>Современные технологии</h3><p>Актуальные инструменты и подходы в обучении</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Отзывы</span>
+      <h2 class="sec-title">Что говорят наши ученики</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Записался на веб-разработку без опыта — через два месяца уже собрал свой первый сайт. Преподаватель объясняет понятно и всегда на связи.»</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:var(--sky);">А</div>
+          <div><b>Алишер К.</b><span>Курс «Веб-разработка»</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Робототехника оказалась намного интереснее, чем я думал. Сделали настоящего робота, который ездит и реагирует на препятствия.»</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:var(--bronze-light);">Д</div>
+          <div><b>Дамир Т.</b><span>Курс «Робототехника»</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>«После курса по маркетингу запустила свой первый онлайн-проект. Очень практичная программа — никакой воды, только то, что работает.»</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:var(--sky);">М</div>
+          <div><b>Мадина С.</b><span>Курс «Бизнес и маркетинг»</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="sec-eyebrow">Свяжитесь с нами</span>
+        <h2 class="sec-title">Готовы начать обучение?</h2>
+        <p class="sec-desc">Оставьте заявку или напишите нам напрямую — поможем выбрать подходящий курс и ответим на все вопросы.</p>
+        <div class="c-list">
+          <div class="c-item"><div class="ic">📞</div><div><b>Телефон</b><a href="tel:+87772395783">8 777 239 57 83</a></div></div>
+          <div class="c-item"><div class="ic">💬</div><div><b>WhatsApp</b><a href="https://wa.me/87772395783" target="_blank">8 777 239 57 83</a></div></div>
+          <div class="c-item"><div class="ic">✈️</div><div><b>Telegram</b><a href="https://t.me/nextskill" target="_blank">#nextskill</a></div></div>
+          <div class="c-item"><div class="ic">✉️</div><div><b>Email</b><a href="mailto:torebekdimas767@gmail.com">torebekdimas767@gmail.com</a></div></div>
+          <div class="c-item"><div class="ic">📍</div><div><b>Адрес</b><span class="val">г. Актобе, Казахстан</span></div></div>
+        </div>
+      </div>
+      <form class="feedback reveal" id="contactForm">
+        <input type="text" id="f_name" placeholder="Ваше имя" required>
+        <input type="tel" id="f_phone" placeholder="Номер телефона" required>
+        <input type="email" id="f_email" placeholder="Email">
+        <textarea id="f_course" placeholder="Какой курс вас интересует?"></textarea>
+        <button type="button" onclick="sendForm()" class="btn btn-primary" id="submitBtn">Отправить заявку</button>
+        <div id="formStatus" style="font-size:14px;margin-top:4px;display:none;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div>
+        <div class="logo" style="margin-bottom:14px;"><span class="mark"></span>Next<span>Skill</span></div>
+        <p style="font-size:13.5px; color:rgba(244,239,230,.55); max-width:260px;">Образовательная платформа, которая учит навыкам, а не теории.</p>
+      </div>
+      <div class="foot-nav">
+        <div class="foot-col">
+          <h4>Навигация</h4>
+          <a href="#about">О нас</a>
+          <a href="#courses">Курсы</a>
+          <a href="#advantages">Преимущества</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <div class="foot-col">
+          <h4>Соцсети</h4>
+          <div class="social-row">
+            <a href="https://wa.me/87772395783" target="_blank">W</a>
+            <a href="https://t.me/nextskill" target="_blank">T</a>
+            <a href="mailto:torebekdimas767@gmail.com">@</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Next Skill. Все права защищены.</span>
+      <span>Сделано с фокусом на результат.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // НАСТРОЙКИ — замени на свои значения после создания бота
+  // ============================================================
+  const TG_TOKEN   = '8928781768:AAFeSsOJO0fIhNH3JDPiq4F6D4TV1JnH52w';
+  const TG_CHAT_ID = '6333054863';
+  const GMAIL      = 'torebekdimas767@gmail.com'; // твой Gmail
+  // ============================================================
+
+  async function sendForm() {
+    const name   = document.getElementById('f_name').value.trim();
+    const phone  = document.getElementById('f_phone').value.trim();
+    const email  = document.getElementById('f_email').value.trim();
+    const course = document.getElementById('f_course').value.trim();
+    const btn    = document.getElementById('submitBtn');
+    const status = document.getElementById('formStatus');
+
+    if (!name || !phone) {
+      showStatus('⚠️ Заполните имя и номер телефона', '#e0a060');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Отправляем...';
+
+    const text =
+      `📩 *Новая заявка с сайта Next Skill*\n\n` +
+      `👤 Имя: ${name}\n` +
+      `📞 Телефон: ${phone}\n` +
+      `✉️ Email: ${email || '—'}\n` +
+      `📚 Курс: ${course || '—'}`;
+
+    let tgOk = false;
+
+    // --- Отправка в Telegram ---
+    try {
+      const res = await fetch(
+        `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'Markdown' })
+        }
+      );
+      const data = await res.json();
+      tgOk = data.ok;
+    } catch(e) { tgOk = false; }
+
+    // --- Запасной вариант — открыть Gmail ---
+    const gmailBody =
+      `Новая заявка с сайта Next Skill%0A%0A` +
+      `Имя: ${encodeURIComponent(name)}%0A` +
+      `Телефон: ${encodeURIComponent(phone)}%0A` +
+      `Email: ${encodeURIComponent(email || '—')}%0A` +
+      `Курс: ${encodeURIComponent(course || '—')}`;
+
+    const gmailLink =
+      `https://mail.google.com/mail/?view=cm&to=${GMAIL}` +
+      `&su=${encodeURIComponent('Новая заявка — Next Skill')}` +
+      `&body=${gmailBody}`;
+
+    if (tgOk) {
+      showStatus('✅ Заявка отправлена в Telegram! Мы свяжемся с вами.', '#6fcf97');
+      document.getElementById('contactForm').reset();
+    } else {
+      // Telegram не настроен — открываем Gmail
+      showStatus('📧 Открываем Gmail для отправки заявки...', '#AFD2FA');
+      setTimeout(() => window.open(gmailLink, '_blank'), 800);
+      document.getElementById('contactForm').reset();
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Отправить заявку';
+  }
+
+  function showStatus(msg, color) {
+    const s = document.getElementById('formStatus');
+    s.textContent = msg;
+    s.style.color = color;
+    s.style.display = 'block';
+    setTimeout(() => { s.style.display = 'none'; }, 6000);
+  }
+
+  // Burger menu
+  const burger = document.getElementById('burger');
+  const links = document.querySelector('nav.links');
+  burger.addEventListener('click', () => {
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.position = 'fixed'; links.style.top='66px'; links.style.left='0'; links.style.right='0';
+    links.style.background='rgba(11,23,38,0.97)'; links.style.flexDirection='column'; links.style.padding='24px 32px'; links.style.gap='18px';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
